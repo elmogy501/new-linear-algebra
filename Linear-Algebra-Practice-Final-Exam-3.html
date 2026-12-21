@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
+<title>Practice Final Exam 3 — Linear Algebra SCMT 221 | ELMOGY Mathematics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A2352;--navy2:#12306F;--blue:#2468D8;--orange:#F47B20;
+  --paper:#EEF3FA;--card:#FFFFFF;--ink:#101A33;--mute:#5F6E8C;--line:#D9E1F0;
+  --chip:#EDF0F6;--ok:#12975A;--okbg:#E5F6EE;--bad:#D6403F;--badbg:#FCEAEA;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.65;font-size:16px}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--orange);
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:22px 22px}
+.top-in{max-width:680px;margin:0 auto;padding:12px 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;direction:ltr}
+.logo{justify-self:start;width:min(100%,142px);background:#FDFEFE;border-radius:10px;padding:3px 7px;line-height:0}
+.logo .lg{display:flex;align-items:center;justify-content:center;gap:6px;line-height:1;padding:3px 0;color:var(--navy);font-weight:800}
+.logo .lg i{font-family:Georgia,'Times New Roman',serif;font-style:normal;font-size:30px;border:2px solid var(--navy);border-radius:6px;padding:0 6px 2px}
+.logo .lg b{font-size:19px;letter-spacing:1.5px}
+.course{text-align:center;font-weight:700;font-size:14px;line-height:1.3}
+.course small{display:block;font-weight:400;opacity:.75;font-size:12px}
+.ar{justify-self:end;background:var(--orange);color:#fff;border-radius:10px;padding:2px 12px;font-weight:800;font-size:14px;direction:rtl}
+
+.wrap{max-width:680px;margin:0 auto;padding:18px 14px 84px}
+
+.card{position:relative;background:var(--card);border-radius:18px;padding:22px 18px 20px;box-shadow:0 1px 0 var(--line),0 10px 24px -14px rgba(10,35,82,.35)}
+.card:before,.card:after{content:"";position:absolute;width:26px;height:26px;border:4px solid var(--orange);pointer-events:none}
+.card:before{top:-6px;left:-6px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+.card:after{bottom:-6px;right:-6px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+
+.cover{text-align:center}
+.cover h1{margin:6px 0 0;font-size:28px;font-weight:800;color:var(--navy);direction:ltr;line-height:1.25}
+.cover p{margin:4px 0 18px;color:var(--mute);font-weight:700;font-size:17px;line-height:1.5}.cover p small{font-weight:600;font-size:14px}
+.btn{background:var(--orange);color:#fff;border:0;border-radius:14px;padding:13px 34px;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 4px 0 #C25F10}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #C25F10}
+.btn.alt{background:var(--navy);box-shadow:0 4px 0 #061638}
+
+.segs{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:14px;direction:ltr}
+.seg{flex:1 0 8px;min-width:8px;height:8px;border-radius:99px;background:#D3DCEC;transition:background .25s}
+.seg.cur{background:var(--blue)}.seg.ok{background:var(--ok)}.seg.bad{background:var(--bad)}
+
+.qrow{display:flex;gap:12px;align-items:flex-start;direction:ltr;margin-bottom:16px}
+.pill{flex:none;background:var(--navy);color:#fff;font-weight:800;border-radius:10px;padding:1px 12px;font-size:15px;margin-top:2px}
+.stem{font-size:18px;font-weight:700;line-height:1.7;text-align:left;min-width:0;flex:1}
+.tag{display:inline-block;background:var(--orange);color:#fff;font-weight:800;font-size:13px;border-radius:99px;padding:0 12px;margin:0 0 12px;direction:rtl}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;direction:ltr}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opt .t{min-width:0;overflow-x:auto;overflow-y:hidden}
+.opt .t .katex-html{white-space:nowrap}
+.opts.one .opt .t .katex-html{white-space:normal}
+.opt{display:flex;align-items:center;gap:10px;min-height:56px;text-align:left;background:var(--chip);border:2px solid transparent;border-radius:12px;padding:8px 12px;font-size:17px;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.opt .l{flex:none;width:26px;height:26px;border-radius:8px;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--navy)}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}.opt.bad .l{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+
+.exp{margin-top:16px;border-radius:12px;padding:12px 14px;font-size:15.5px;display:none}
+.exp.show{display:block}
+@media (prefers-reduced-motion:no-preference){.exp.show{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
+.exp.ok{background:var(--okbg);border-right:5px solid var(--ok)}
+.exp.bad{background:var(--badbg);border-right:5px solid var(--bad)}
+.exp.sol{background:#EAF1FD;border-right:5px solid var(--blue);line-height:2.1;overflow-x:auto}
+.exp .t{display:block;font-weight:800;margin-bottom:2px}
+.next{display:none;margin:16px auto 0;min-width:200px}
+.next.show{display:block}
+.self{display:none;margin-top:14px;text-align:center}
+.self.show{display:block}
+.self .q{font-weight:800;margin-bottom:8px}
+.self .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;direction:rtl}
+.self button{border:0;border-radius:12px;padding:10px 18px;font-weight:800;font-size:16px;cursor:pointer;color:#fff}
+.self .y{background:var(--ok)}.self .n{background:var(--bad)}
+.reveal{display:block;margin:6px auto 0}
+
+.result{text-align:center}
+.ring{width:150px;height:150px;margin:0 auto 6px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:38px;color:var(--navy);line-height:1}
+.ring .n small{font-size:15px;color:var(--mute);margin-top:4px}
+.msg{font-size:19px;font-weight:800;margin:6px 0 16px}
+.rv{text-align:right;margin-top:20px}
+.rv h2{font-size:17px;margin:0 0 8px;color:var(--navy)}
+details{border-radius:12px;margin-bottom:8px;background:var(--chip);overflow:hidden}
+details.ok{border-right:5px solid var(--ok)}details.bad{border-right:5px solid var(--bad)}
+summary{cursor:pointer;padding:10px 12px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary .s{flex:none;font-weight:800}
+summary .qq{direction:ltr;text-align:left;font-size:15px;font-weight:600;min-width:0}
+.dbody{padding:0 12px 12px;font-size:15px;overflow-x:auto}
+.dbody .ans{direction:ltr;text-align:left;font-weight:700;margin-bottom:6px}
+
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--navy);color:#fff;z-index:5;border-top:3px solid var(--orange)}
+.foot-in{max-width:680px;margin:0 auto;padding:7px 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:13px;direction:ltr}
+.foot-in .c{font-weight:800;background:rgba(255,255,255,.14);border-radius:99px;padding:0 14px}
+.foot-in .r{justify-self:end;color:#fff;-webkit-text-fill-color:#fff}
+.foot a,.foot-in a,a[x-apple-data-detectors]{color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none!important;font:inherit!important}
+.katex{font-size:1.06em;direction:ltr;unicode-bidi:isolate}
+@media (max-width:380px){.opt{font-size:15.5px;padding:8px}.stem{font-size:17px}}
+.bigno{font-size:84px;line-height:1;font-weight:800;color:var(--orange);margin:6px 0 2px;font-family:Cairo,sans-serif}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <div class="logo" id="logo"><div class="lg"><i>π</i><b>ELMOGY</b></div></div>
+  <div class="course">Linear Algebra<small>Practice Final Exam 3</small></div>
+  <div class="ar">الجبر الخطي</div>
+</div></div>
+
+<main class="wrap"><div id="app"></div></main>
+
+<div class="foot"><div class="foot-in">
+  <span>ELMOGY Mathematics</span>
+  <span class="c" id="count">Quiz</span>
+  <span class="r">00201091795307</span>
+</div></div>
+
+<script>
+const LESSON='Final Exam 3', SUB='Linear Algebra SCMT 221 — 60 سؤال + 4 مقالي — كل الأسئلة من ملفاتك';
+const Q = [{"q": "A system of two linear equations in three variables is always consistent.", "o": ["True", "False"], "a": 1, "e": "<b>غلط</b> — ممكن يبقى مفيش حل. مثال: \\(x+y+z=1\\) و \\(x+y+z=2\\) (مستويين متوازيين) وده نظام <b>inconsistent</b>. عدد المعادلات الأقل مش بيضمن إن فيه حل."}, {"q": "The solution set of the system of linear equations represented by the augmented matrix \\(\\left[\\begin{array}{cc|c}1&0&0\\\\0&1&2\\end{array}\\right]\\) is", "o": ["\\(x_1=0,\\ x_2=2\\)", "\\(x_1=1,\\ x_2=2\\)", "\\(x_1=1,\\ x_2=0\\)", "\\(x_1=0,\\ x_2=0\\)"], "a": 0, "e": "الصف الأول معناه \\(x_1=0\\) والصف التاني معناه \\(x_2=2\\)."}, {"q": "The solution set of the following system by using back-substitution: \\(x-y=4,\\ \\ 2y+z=7,\\ \\ 2z=6\\) is", "o": ["\\(x=6,\\ y=2,\\ z=3\\)", "\\(x=8,\\ y=4,\\ z=3\\)", "\\(x=2,\\ y=-1,\\ z=3\\)", "\\(x=0,\\ y=4,\\ z=3\\)"], "a": 0, "e": "من آخر معادلة: \\(z=3\\). نعوّض في التانية: \\(2y+3=7\\Rightarrow y=2\\). نعوّض في الأولى: \\(x-2=4\\Rightarrow x=6\\)."}, {"q": "A system of linear equations can have exactly two solutions.", "o": ["True", "False"], "a": 1, "e": "<b>غلط</b> — النظام الخطي يا إما <b>مفيش حل</b> أو <b>حل وحيد</b> أو <b>عدد لانهائي</b> من الحلول. مستحيل يبقى فيه حلين بالظبط (لو فيه حلين يبقى فيه لانهائي)."}, {"q": "The system \\(2x_1+3x_2=5,\\ \\ 4x_1+6x_2=10\\) has", "o": ["infinite many solutions", "a unique solution", "no solution", "two solutions"], "a": 0, "e": "المعادلة التانية = \\(2\\times\\) الأولى بالظبط (نفس الخط)، يعني معادلة واحدة بمجهولين فالحلول <b>لانهائية</b>."}, {"q": "Let \\(A\\) and \\(B\\) be matrices with the provided orders \\(A:4\\times3\\), \\(B:3\\times4\\). Then the size of the matrix \\(B=2A\\) is \\(4\\times4\\).", "o": ["True", "False"], "a": 1, "e": "<b>غلط</b> — ضرب \\(A\\) في عدد (scalar) <b>مبيغيرش حجمها</b>: \\(2A\\) حجمها \\(4\\times3\\) وبرضه \\(B\\) حجمها \\(3\\times4\\)، فالمساواة \\(B=2A\\) أصلاً مش ممكنة. الحجم \\(4\\times4\\) هو حجم حاصل الضرب \\(AB\\) مش \\(2A\\)."}, {"q": "If \\(A=\\begin{bmatrix}1&1\\\\5&6\\end{bmatrix}\\), then \\(A^{-1}=\\)", "o": ["\\(\\begin{bmatrix}-1&-1\\\\-5&-6\\end{bmatrix}\\)", "\\(\\begin{bmatrix}5&6\\\\1&1\\end{bmatrix}\\)", "\\(\\begin{bmatrix}6&-1\\\\-5&1\\end{bmatrix}\\)", "\\(\\begin{bmatrix}-1&6\\\\1&-5\\end{bmatrix}\\)"], "a": 2, "e": "\\(|A|=1\\cdot6-1\\cdot5=1\\). معكوس \\(2\\times2\\): نبدّل عناصر القطر الرئيسي ونغيّر إشارة القطر التاني ثم نقسم على \\(|A|\\): \\(\\begin{bmatrix}6&-1\\\\-5&1\\end{bmatrix}\\)."}, {"q": "If \\(A^{-1}=\\begin{bmatrix}8&-6\\\\6&12\\end{bmatrix}\\), then \\((2A)^{-1}=\\)", "o": ["\\(\\begin{bmatrix}-4&3\\\\-3&6\\end{bmatrix}\\)", "\\(\\begin{bmatrix}4&-3\\\\3&6\\end{bmatrix}\\)", "\\(\\begin{bmatrix}16&-12\\\\12&24\\end{bmatrix}\\)", "\\(\\begin{bmatrix}4&-3\\\\-3&-6\\end{bmatrix}\\)"], "a": 1, "e": "القاعدة: \\((cA)^{-1}=\\dfrac1c A^{-1}\\). يعني \\((2A)^{-1}=\\dfrac12\\begin{bmatrix}8&-6\\\\6&12\\end{bmatrix}=\\begin{bmatrix}4&-3\\\\3&6\\end{bmatrix}\\)."}, {"q": "If \\(A^{-1}=\\begin{bmatrix}1&1&2\\\\2&4&-3\\\\3&6&-5\\end{bmatrix}\\), then the solution of \\(Ax=b\\), where \\(b=\\begin{bmatrix}0\\\\-3\\\\-2\\end{bmatrix}\\), is", "o": ["\\(\\begin{bmatrix}-7\\\\8\\\\6\\end{bmatrix}\\)", "\\(\\begin{bmatrix}-7\\\\-8\\\\-6\\end{bmatrix}\\)", "\\(\\begin{bmatrix}-7\\\\-6\\\\-8\\end{bmatrix}\\)", "\\(\\begin{bmatrix}7\\\\8\\\\6\\end{bmatrix}\\)"], "a": 2, "e": "\\(x=A^{-1}b\\): الصف الأول \\(0-3-4=-7\\)، التاني \\(0-12+6=-6\\)، التالت \\(0-18+10=-8\\)."}, {"q": "The inverse of \\(A=\\begin{bmatrix}1&3&2\\\\0&1&3\\\\0&0&1\\end{bmatrix}\\) is", "o": ["\\(\\begin{bmatrix}-1&-3&-2\\\\0&-1&-3\\\\0&0&-1\\end{bmatrix}\\)", "Has no inverse", "\\(\\begin{bmatrix}-1&3&2\\\\0&-1&3\\\\0&0&-1\\end{bmatrix}\\)", "\\(\\begin{bmatrix}1&-3&7\\\\0&1&-3\\\\0&0&1\\end{bmatrix}\\)"], "a": 3, "e": "\\(|A|=1\\neq0\\) (مصفوفة مثلثية قطرها 1) يبقى <b>ليها معكوس</b>. بالـ \\([A\\mid I]\\) أو بالتحقق: \\(A\\cdot\\begin{bmatrix}1&-3&7\\\\0&1&-3\\\\0&0&1\\end{bmatrix}=I\\). مثلاً الصف الأول × العمود التالت: \\(1\\cdot7+3\\cdot(-3)+2\\cdot1=0\\) ✓."}, {"q": "In the matrix \\(\\begin{bmatrix}-4&0&2\\\\5&5&0\\\\3&-2&-3\\end{bmatrix}\\), the cofactor \\(C_{32}=10\\).", "o": ["True", "False"], "a": 0, "e": "\\(C_{32}=(-1)^{3+2}M_{32}\\). نشيل الصف 3 والعمود 2: \\(M_{32}=\\begin{vmatrix}-4&2\\\\5&0\\end{vmatrix}=0-10=-10\\). يبقى \\(C_{32}=-(-10)=10\\) ✓."}, {"q": "If \\(A\\) is a square matrix and two rows (columns) are equal, then \\(\\det(A)=0\\).", "o": ["True", "False"], "a": 0, "e": "<b>صح</b> — لو صفين متساويين، طرح أحدهم من التاني بيدّي صف صفري من غير ما يتغير الـ determinant، فـ \\(\\det A=0\\)."}, {"q": "If \\(A\\) is a square matrix of size 3, and \\(|A|=3\\), then \\(|2A|=\\)", "o": ["\\(18\\)", "\\(24\\)", "\\(54\\)", "\\(6\\)"], "a": 1, "e": "لمصفوفة \\(n\\times n\\): \\(|cA|=c^n|A|\\). يعني \\(|2A|=2^3\\cdot3=8\\cdot3=24\\) (مش \\(2\\cdot3\\))."}, {"q": "If \\(A=\\begin{bmatrix}x&2\\\\-5&2\\end{bmatrix}\\) is singular, then \\(x=\\)", "o": ["\\(18\\)", "\\(5\\)", "\\(-5\\)", "\\(-18\\)"], "a": 2, "e": "مصفوفة singular يعني \\(\\det A=0\\): \\(2x-(2)(-5)=2x+10=0\\Rightarrow x=-5\\)."}, {"q": "Let \\(A=\\begin{bmatrix}1&2&0\\\\0&1&3\\\\2&0&1\\end{bmatrix}\\). If \\(|A|=k\\), then \\(|AA^{T}|=\\)", "o": ["\\(k\\)", "\\(\\dfrac1k\\)", "\\(k^3\\)", "\\(k^2\\)"], "a": 3, "e": "\\(|AA^T|=|A|\\,|A^T|=|A|\\cdot|A|=k^2\\) لأن \\(|A^T|=|A|\\)."}, {"q": "If \\(A=\\begin{bmatrix}1&5&4\\\\0&-6&2\\\\0&0&-3\\end{bmatrix}\\), then \\(|A^{-1}|=\\)", "o": ["\\(-\\dfrac1{18}\\)", "\\(\\dfrac1{18}\\)", "\\(18\\)", "\\(-18\\)"], "a": 1, "e": "المصفوفة مثلثية، فـ \\(|A|\\) = حاصل ضرب القطر \\(=1\\cdot(-6)\\cdot(-3)=18\\). و \\(|A^{-1}|=\\dfrac1{|A|}=\\dfrac1{18}\\)."}, {"q": "If \\(A=\\begin{bmatrix}3&1\\\\2&4\\end{bmatrix}\\), then \\(\\operatorname{adj}(A)=\\)", "o": ["\\(\\begin{bmatrix}-1&-4\\\\-3&2\\end{bmatrix}\\)", "\\(\\begin{bmatrix}4&-2\\\\-1&3\\end{bmatrix}\\)", "\\(\\begin{bmatrix}-4&1\\\\-2&3\\end{bmatrix}\\)", "\\(\\begin{bmatrix}4&-1\\\\-2&3\\end{bmatrix}\\)"], "a": 3, "e": "لمصفوفة \\(2\\times2\\): \\(\\operatorname{adj}\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}=\\begin{bmatrix}d&-b\\\\-c&a\\end{bmatrix}\\). يعني \\(\\begin{bmatrix}4&-1\\\\-2&3\\end{bmatrix}\\)."}, {"q": "If \\(|A|=2\\) and \\(\\operatorname{adj}(A)=\\begin{bmatrix}-4&10&6\\\\4&8&-2\\\\2&12&-4\\end{bmatrix}\\), then \\(A^{-1}=\\)", "o": ["\\(\\begin{bmatrix}-8&20&12\\\\8&16&-4\\\\1&6&-2\\end{bmatrix}\\)", "\\(\\begin{bmatrix}-8&20&12\\\\8&16&-4\\\\4&24&-8\\end{bmatrix}\\)", "\\(\\begin{bmatrix}-2&5&3\\\\2&4&-1\\\\1&6&-2\\end{bmatrix}\\)", "\\(\\begin{bmatrix}-2&5&3\\\\2&4&-1\\\\4&24&-8\\end{bmatrix}\\)"], "a": 2, "e": "\\(A^{-1}=\\dfrac1{|A|}\\operatorname{adj}(A)\\) — نقسم <b>كل</b> العناصر على 2: \\(\\begin{bmatrix}-2&5&3\\\\2&4&-1\\\\1&6&-2\\end{bmatrix}\\). (الاختيارات التانية فيها عناصر ماتقسمتش أو اتضربت بدل ما تتقسم)."}, {"q": "If \\(A=\\begin{bmatrix}1&4&-2\\\\3&2&1\\\\-1&4&3\\end{bmatrix}\\), then the cofactor \\(C_{23}=\\)", "o": ["\\(8\\)", "\\(-9\\)", "\\(-8\\)", "\\(9\\)"], "a": 2, "e": "\\(C_{23}=(-1)^{2+3}M_{23}\\). نشيل الصف 2 والعمود 3: \\(M_{23}=\\begin{vmatrix}1&4\\\\-1&4\\end{vmatrix}=4+4=8\\). يبقى \\(C_{23}=-8\\)."}, {"q": "If \\(A\\) and \\(B\\) are \\(3\\times3\\) matrices with \\(\\det(A)=4\\) and \\(\\det(B)=-2\\), then \\(\\det(2A^{-1}B^{T})\\) equals", "o": ["\\(-1\\)", "\\(4\\)", "\\(1\\)", "\\(-4\\)"], "a": 3, "e": "\\(\\det(2A^{-1}B^T)=2^3\\cdot\\dfrac1{\\det A}\\cdot\\det B=8\\cdot\\dfrac14\\cdot(-2)=-4\\)."}, {"q": "If the determinant of an \\(n\\times n\\) matrix \\(A\\) is nonzero, then \\(Ax=0\\) has only the trivial solution.", "o": ["True", "False"], "a": 0, "e": "<b>صح</b> — \\(\\det A\\neq0\\) يعني \\(A\\) invertible، فـ \\(x=A^{-1}0=0\\) هو الحل الوحيد."}, {"q": "If \\(V\\) and \\(W\\) are both subspaces of a vector space \\(U\\), then the <b>union</b> of \\(V\\) and \\(W\\) is also a subspace of \\(U\\).", "o": ["True", "False"], "a": 1, "e": "<b>غلط</b> — مثال مضاد: \\(V=\\operatorname{span}\\{(1,0)\\}\\) و \\(W=\\operatorname{span}\\{(0,1)\\}\\). \\((1,0)\\in V\\) و \\((0,1)\\in W\\) لكن مجموعهم \\((1,1)\\) مش في الاتحاد، فمش closed under addition. (الـ <b>intersection</b> هو اللي بيطلع subspace)."}, {"q": "The set \\(S=\\{(1,5,-7),(-1,0,8)\\}\\) is a basis of \\(\\mathbb R^3\\).", "o": ["True", "False"], "a": 1, "e": "<b>غلط</b> — الـ basis لـ \\(\\mathbb R^3\\) لازم يكون فيه <b>3 vectors</b> بالظبط (\\(\\dim\\mathbb R^3=3\\)). متجهين بس <b>مايعملوش span</b> لـ \\(\\mathbb R^3\\)."}, {"q": "The set of all integers number \\(\\mathbb Z\\) (with the standard operations) is a vector space.", "o": ["True", "False"], "a": 1, "e": "<b>غلط</b> — \\(\\mathbb Z\\) <b>مش closed under scalar multiplication</b>: لو \\(c=\\tfrac12\\) و \\(1\\in\\mathbb Z\\) يبقى \\(\\tfrac12\\cdot1\\notin\\mathbb Z\\)."}, {"q": "If \\(\\dim(V)=n\\), then any set of \\(n+1\\) vectors in \\(V\\) must be linearly dependent.", "o": ["True", "False"], "a": 0, "e": "<b>صح</b> — أي مجموعة independent في فضاء بُعده \\(n\\) فيها <b>على الأكتر \\(n\\)</b> متجه، فـ \\(n+1\\) متجه لازم يبقوا dependent."}, {"q": "If \\(A\\) and \\(B\\) are row equivalent, then their row spaces are the same.", "o": ["True", "False"], "a": 0, "e": "<b>صح</b> — العمليات الأولية على الصفوف (row operations) بتدّي صفوف جديدة هي combinations من القديمة (والعكس)، فـ row space ما بيتغيرش."}, {"q": "The dimension of the vector space \\(M_{5,4}\\) is", "o": ["\\(20\\)", "\\(5\\)", "\\(9\\)", "\\(4\\)"], "a": 0, "e": "\\(\\dim M_{m,n}=m\\cdot n\\) يعني \\(5\\times4=20\\)."}, {"q": "If \\(W\\) is the set of all \\(2\\times2\\) matrices of the form \\(\\begin{bmatrix}a&b\\\\b&c\\end{bmatrix}\\), then the dimension of \\(W\\) is", "o": ["\\(3\\)", "\\(4\\)", "\\(1\\)", "\\(2\\)"], "a": 0, "e": "\\(\\begin{bmatrix}a&b\\\\b&c\\end{bmatrix}=a\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}+b\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}+c\\begin{bmatrix}0&0\\\\0&1\\end{bmatrix}\\) — 3 مصفوفات independent، فالبُعد 3."}, {"q": "The coordinate matrix \\([x]_B\\) of \\(x=(12,6)\\) in \\(\\mathbb R^2\\) relative to the basis \\(B=\\{(6,0),(0,2)\\}\\) is", "o": ["\\(\\begin{bmatrix}3\\\\2\\end{bmatrix}\\)", "\\(\\begin{bmatrix}2\\\\3\\end{bmatrix}\\)", "\\(\\begin{bmatrix}6\\\\2\\end{bmatrix}\\)", "\\(\\begin{bmatrix}4\\\\3\\end{bmatrix}\\)"], "a": 1, "e": "نحل \\((12,6)=c_1(6,0)+c_2(0,2)\\): \\(6c_1=12\\Rightarrow c_1=2\\) و \\(2c_2=6\\Rightarrow c_2=3\\). فـ \\([x]_B=\\begin{bmatrix}2\\\\3\\end{bmatrix}\\)."}, {"q": "The vector \\(w=(-8,12)\\) can be written as linear combination of the vectors of \\(\\{(-1,3),(0,4)\\}\\) as", "o": ["\\(w=-8(-1,3)+3(0,4)\\)", "\\(w=8(-1,3)-3(0,4)\\)", "\\(w=-2(-1,3)+3(0,4)\\)", "\\(w=2(-1,3)-3(0,4)\\)"], "a": 1, "e": "\\(c_1(-1,3)+c_2(0,4)=(-8,12)\\): \\(-c_1=-8\\Rightarrow c_1=8\\)، و \\(3c_1+4c_2=12\\Rightarrow 24+4c_2=12\\Rightarrow c_2=-3\\)."}, {"q": "Let \\(W=\\{(a,b,c,d):a=2b,\\ c=3d\\}\\) be a subspace of \\(\\mathbb R^4\\). A basis for \\(W\\) is", "o": ["\\(\\{(1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1)\\}\\)", "\\(\\{(2,1,0,0)\\}\\)", "\\(\\{(0,0,3,1)\\}\\)", "\\(\\{(2,1,0,0),(0,0,3,1)\\}\\)"], "a": 3, "e": "أي عنصر \\((2b,b,3d,d)=b(2,1,0,0)+d(0,0,3,1)\\) — متجهين independent بيعملوا span لـ \\(W\\)، يبقوا basis (وبالتالي \\(\\dim W=2\\))."}, {"q": "The <b>nullity</b> of the reduced row echelon form of \\(B=\\begin{bmatrix}1&0&-7&7\\\\0&1&3&-2\\\\0&0&0&0\\end{bmatrix}\\) is", "o": ["\\(2\\)", "\\(4\\)", "\\(3\\)", "\\(1\\)"], "a": 0, "e": "عدد الأعمدة \\(n=4\\) والـ rank \\(=2\\) (صفين غير صفريين). \\(\\text{nullity}=n-\\text{rank}=4-2=2\\)."}, {"q": "If \\(A=\\begin{bmatrix}1&2&3\\\\4&5&6\\\\7&8&9\\end{bmatrix}\\) and \\(B=\\begin{bmatrix}1&0&-1\\\\0&1&2\\\\0&0&0\\end{bmatrix}\\) are equivalent matrices, then \\(\\operatorname{rank}(A)=\\)", "o": ["\\(0\\)", "\\(2\\)", "\\(3\\)", "\\(1\\)"], "a": 1, "e": "المصفوفتين equivalent يعني ليهم نفس الـ rank، و \\(\\operatorname{rank}(B)=\\) عدد الصفوف غير الصفرية \\(=2\\)."}, {"q": "\\(\\dim(\\{0\\})=\\)", "o": ["\\(\\phi\\)", "\\(1\\)", "\\(2\\)", "\\(0\\)"], "a": 3, "e": "الفضاء الصفري \\(\\{0\\}\\) الـ basis بتاعه هو المجموعة الفاضية (لأن \\(0\\) مش independent)، فالبُعد <b>0</b>."}, {"q": "Which of the following sets is <b>NOT</b> a vector space over \\(\\mathbb R\\)?", "o": ["The set of all continuous functions on [0,1]", "The set of all polynomials of degree exactly 3", "The set of all solutions to Ax = 0 where A is 3×4", "The set of all 2×3 matrices"], "a": 1, "e": "كثيرات الحدود من الدرجة 3 <b>بالظبط</b> مش closed under الجمع: \\((x^3)+(-x^3+1)=1\\) درجتها 0. وكمان الـ zero polynomial مش منها. الباقي كلهم vector spaces."}, {"q": "The set of all \\(n\\times n\\) singular matrices forms a subspace of \\(M_{n\\times n}\\).", "o": ["True", "False"], "a": 1, "e": "<b>غلط</b> — مش closed under الجمع: \\(\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}\\) و \\(\\begin{bmatrix}0&0\\\\0&1\\end{bmatrix}\\) الاتنين singular لكن مجموعهم \\(I\\) invertible."}, {"q": "If \\(\\{v_1,v_2,v_3\\}\\) is linearly independent, then \\(\\{v_1+v_2,\\ v_2+v_3,\\ v_3+v_1\\}\\) is also linearly independent.", "o": ["True", "False"], "a": 0, "e": "<b>صح</b> — لو \\(a(v_1+v_2)+b(v_2+v_3)+c(v_3+v_1)=0\\) يبقى \\((a+c)v_1+(a+b)v_2+(b+c)v_3=0\\)، ومن الـ independence: \\(a+c=a+b=b+c=0\\) يعني \\(a=b=c=0\\)."}, {"q": "The vectors \\((1,2,3)\\), \\((4,5,6)\\) and \\((7,8,9)\\) in \\(\\mathbb R^3\\) are", "o": ["Linearly independent but don\\'t span \\(\\mathbb R^3\\)", "Linearly dependent and don\\'t span \\(\\mathbb R^3\\)", "Linearly independent and span \\(\\mathbb R^3\\)", "Linearly dependent and span \\(\\mathbb R^3\\)"], "a": 1, "e": "\\((7,8,9)=2(4,5,6)-(1,2,3)\\) يعني dependent و\\(\\det=0\\). 3 متجهات dependent في \\(\\mathbb R^3\\) مايعملوش span لـ \\(\\mathbb R^3\\) (الـ span مستوى بس)."}, {"q": "The set \\(S=\\{(t,1,1),(1,0,1),(1,1,3t)\\}\\) is linearly independent for all values of \\(t\\) other than", "o": ["\\(t=-\\tfrac12\\)", "\\(t=2\\)", "\\(t=-2\\)", "\\(t=\\tfrac12\\)"], "a": 3, "e": "الـ determinant: \\(\\begin{vmatrix}t&1&1\\\\1&0&1\\\\1&1&3t\\end{vmatrix}=t(-1)-1(3t-1)+1=2-4t\\). بيساوي 0 لما \\(t=\\tfrac12\\) (وقتها dependent)."}, {"q": "The basis for the subspace \\(W=\\{(5t,\\,-3s,\\,0,\\,t+s):\\ t,s\\in\\mathbb R\\}\\) of \\(\\mathbb R^4\\) is", "o": ["\\(\\{(5,0,0,1),(0,-3,0,1)\\}\\)", "\\(\\{(1,0,1,0),(5,0,0,1)\\}\\)", "\\(\\{(5,-3,0,1)\\}\\)", "\\(\\{(5,0,0,1),(0,-3,0,0)\\}\\)"], "a": 0, "e": "\\((5t,-3s,0,t+s)=t(5,0,0,1)+s(0,-3,0,1)\\) — متجهين independent بيولّدوا \\(W\\)."}, {"q": "If \\(A=\\begin{bmatrix}2&4\\\\1&6\\end{bmatrix}\\), then \\(\\operatorname{rank}(A)=\\)", "o": ["\\(2\\)", "\\(1\\)", "\\(8\\)", "\\(0\\)"], "a": 0, "e": "\\(\\det A=12-4=8\\neq0\\) يبقى الصفين independent والـ rank \\(=2\\) (أقصى rank ممكن لمصفوفة \\(2\\times2\\))."}, {"q": "If the column space of a \\(4\\times6\\) matrix has dimension 3, then the row space has dimension", "o": ["\\(2\\)", "\\(1\\)", "Cannot be determined", "\\(3\\)"], "a": 3, "e": "أي مصفوفة: <b>row rank = column rank</b>. فالـ row space بُعدها برضه 3."}, {"q": "Let \\(T:\\mathbb R^2\\to\\mathbb R^2\\) be defined by \\(T(v_1,v_2)=(v_1-v_2,\\ v_1+2v_2)\\). The image of \\(v=(-1,2)\\) is", "o": ["\\((3,3)\\)", "\\((-3,3)\\)", "\\((-3,-3)\\)", "\\((1,3)\\)"], "a": 1, "e": "نعوّض: \\(T(-1,2)=(-1-2,\\ -1+2\\cdot2)=(-3,3)\\)."}, {"q": "Which of the following functions is a linear transformation from \\(\\mathbb R^2\\) into \\(\\mathbb R^2\\)?", "o": ["\\(T(x,y)=(x+1,y)\\)", "\\(T(x,y)=(x,1)\\)", "\\(T(x,y)=(x^2,y)\\)", "\\(T(x,y)=(x-y,\\ x+2y)\\)"], "a": 3, "e": "التحويل الخطي لازم يبقى كل مركّبة فيه <b>خطية في \\(x,y\\) بدون ثوابت أو قوى</b>. \\((x,1)\\) و \\((x+1,y)\\) فيهم ثابت (\\(T(0,0)\\neq0\\))، و \\((x^2,y)\\) فيه \\(x^2\\)."}, {"q": "Let \\(T:\\mathbb R^3\\to\\mathbb R^3\\) be a linear transformation such that \\(T(1,0,0)=(2,-1,4)\\), \\(T(0,1,0)=(1,5,-2)\\), \\(T(0,0,1)=(0,3,1)\\). Then \\(T(2,3,-2)\\) is", "o": ["\\((7,7,0)\\)", "\\((7,7,4)\\)", "\\((7,13,0)\\)", "\\((4,7,0)\\)"], "a": 0, "e": "\\((2,3,-2)=2e_1+3e_2-2e_3\\) فـ \\(T=2(2,-1,4)+3(1,5,-2)-2(0,3,1)=(4+3-0,\\ -2+15-6,\\ 8-6-2)=(7,7,0)\\)."}, {"q": "The function \\(f(x)=\\cos x\\) is a linear transformation from \\(\\mathbb R\\) into \\(\\mathbb R\\).", "o": ["True", "False"], "a": 1, "e": "<b>غلط</b> — \\(f(0)=\\cos0=1\\neq0\\)، والتحويل الخطي لازم \\(T(0)=0\\). كمان \\(\\cos(a+b)\\neq\\cos a+\\cos b\\)."}, {"q": "Find the rank and nullity, respectively, of the linear transformation defined by \\(A=\\begin{bmatrix}1&0&-2\\\\0&1&1\\\\0&0&0\\end{bmatrix}\\).", "o": ["\\(3,\\ 0\\)", "\\(1,\\ 2\\)", "\\(2,\\ 1\\)", "\\(2,\\ 2\\)"], "a": 2, "e": "المصفوفة في صورة echelon وفيها صفين غير صفريين فـ \\(\\text{rank}=2\\)، و \\(\\text{nullity}=n-\\text{rank}=3-2=1\\)."}, {"q": "Let \\(T:\\mathbb R^n\\to\\mathbb R^m\\) be a linear transformation defined by \\(T(x)=Ax\\), where \\(A=\\begin{bmatrix}2&1&0&3\\\\1&0&-1&4\\\\0&5&2&1\\end{bmatrix}\\). Then \\(T\\) is a mapping", "o": ["\\(T:\\mathbb R^4\\to\\mathbb R^4\\)", "\\(T:\\mathbb R^3\\to\\mathbb R^3\\)", "\\(T:\\mathbb R^4\\to\\mathbb R^3\\)", "\\(T:\\mathbb R^3\\to\\mathbb R^4\\)"], "a": 2, "e": "\\(A\\) حجمها \\(m\\times n=3\\times4\\): عدد الأعمدة \\(n=4\\) هو بُعد الـ domain، وعدد الصفوف \\(m=3\\) هو بُعد الـ codomain. يعني \\(\\mathbb R^4\\to\\mathbb R^3\\)."}, {"q": "The transformation \\(T(x,y)=(2x+5,\\ y+3)\\) is not a linear transformation.", "o": ["True", "False"], "a": 0, "e": "<b>صح</b> — \\(T(0,0)=(5,3)\\neq(0,0)\\)، والتحويل الخطي لازم يودّي الصفر للصفر."}, {"q": "The transformation \\(T:M_{2\\times2}\\to\\mathbb R,\\ T(A)=|A|\\) is a linear transformation.", "o": ["True", "False"], "a": 1, "e": "<b>غلط</b> — \\(|A+B|\\neq|A|+|B|\\) (مثال \\(A=B=I\\): \\(T(2I)=4\\neq T(I)+T(I)=2\\)). كمان \\(|cA|=c^2|A|\\neq c|A|\\)."}, {"q": "The kernel of a linear transformation \\(T:V\\to W\\) is a subspace of the codomain.", "o": ["True", "False"], "a": 1, "e": "<b>غلط</b> — الـ kernel subspace من الـ <b>domain</b> \\(V\\) (المتجهات اللي بتتحول لصفر). الـ range هو اللي subspace من الـ codomain \\(W\\)."}, {"q": "Let \\(T:\\mathbb R^2\\to\\mathbb R^2\\) be defined by \\(T(x,y)=(x-y,\\ y-x)\\). Then \\(\\ker(T)=\\)", "o": ["\\((0,0)\\)", "\\(\\{(t,0):t\\in\\mathbb R\\}\\)", "\\(\\{(t,t):t\\in\\mathbb R\\}\\)", "\\(\\{(t,-t):t\\in\\mathbb R\\}\\)"], "a": 2, "e": "\\(T(x,y)=0\\Rightarrow x-y=0\\Rightarrow x=y\\). يعني \\(\\ker T=\\{(t,t)\\}\\) (الخط \\(y=x\\)). والـ nullity \\(=1\\)."}, {"q": "If \\(T:M_{3,2}\\to M_{2,3}\\) is a linear transformation defined by \\(T(A)=A^T\\), then the kernel of \\(T\\) is", "o": ["the zero matrix of size \\(2\\times3\\)", "the identity-like matrix \\(\\begin{bmatrix}1&0&0\\\\0&1&0\\end{bmatrix}\\)", "the zero matrix of size \\(3\\times2\\)", "the identity-like matrix \\(\\begin{bmatrix}1&0\\\\0&1\\\\0&0\\end{bmatrix}\\)"], "a": 2, "e": "\\(A^T=0\\Rightarrow A=0\\). والـ kernel بيتكوّن من مصفوفات في الـ domain \\(M_{3,2}\\) فهو المصفوفة الصفرية \\(3\\times2\\) بس (يعني \\(T\\) one-to-one)."}, {"q": "The scalar \\(\\lambda\\) is an eigenvalue of an \\(n\\times n\\) matrix \\(A\\) if there exists a vector \\(x\\) such that \\(Ax=\\lambda x\\).", "o": ["True", "False"], "a": 1, "e": "<b>غلط</b> — \\(x\\neq\\mathbf 0\\ \\text{is required}\\) — لازم x يكون غير صفري، وإلا x=0 يحقق أي λ ⇒ الشرط ناقص<br><small style=\"opacity:.7\">المصدر: Sec 7.1 · Ex 61a</small>"}, {"q": "If \\(A\\) is an \\(n\\times n\\) matrix with eigenvalue \\(\\lambda\\) and corresponding eigenvector \\(x\\), then every nonzero scalar multiple of \\(x\\) is also an eigenvector of \\(A\\).", "o": ["True", "False"], "a": 0, "e": "<b>صح</b> — \\(A(cx)=c\\,Ax=\\lambda(cx)\\) — أي مضاعف غير صفري لـ x برضه eigenvector<br><small style=\"opacity:.7\">المصدر: Sec 7.1 · Ex 61b</small>"}, {"q": "To find the eigenvalue(s) of an \\(n\\times n\\) matrix \\(A\\), you can solve the characteristic equation \\(\\det(\\lambda I-A)=0\\).", "o": ["True", "False"], "a": 0, "e": "<b>صح</b> — \\(\\det(\\lambda I-A)=0\\) — المعادلة المميزة بتدّيك الـ eigenvalues<br><small style=\"opacity:.7\">المصدر: Sec 7.1 · Ex 61c</small>"}, {"q": "An \\(n\\times n\\) matrix \\(A\\) can have only one eigenvalue.", "o": ["True", "False"], "a": 1, "e": "<b>غلط</b> — \\(A=\\begin{bmatrix}1&0\\\\0&2\\end{bmatrix}:\\ \\lambda=1,\\,2\\) — المصفوفة n×n ممكن يبقى لها لحد n eigenvalues ⇒ مش واحدة بس<br><small style=\"opacity:.7\">المصدر: Sec 7.1 · Ex 62b</small>"}, {"q": "If \\(A\\) is an \\(n\\times n\\) matrix with an eigenvalue \\(\\lambda\\), then the set of all eigenvectors of \\(\\lambda\\) is a subspace of \\(R^n\\).", "o": ["True", "False"], "a": 1, "e": "<b>غلط</b> — \\(\\mathbf 0\\ \\text{is not an eigenvector}\\) — مجموعة الـ eigenvectors لوحدها ما فيهاش الصفر ⇒ مش subspace (بنضيف الصفر فتبقى eigenspace)<br><small style=\"opacity:.7\">المصدر: Sec 7.1 · Ex 62c</small>"}, {"q": "For the matrix \\(A=\\)\\(\\begin{bmatrix}1&-2&1\\\\0&0&0\\\\0&1&1\\end{bmatrix}\\), the vector \\(x_1=(-3,-1,1)\\) is an eigenvector of \\(A\\). The corresponding eigenvalue is", "o": ["2", "1", "-1", "0"], "a": 3, "e": "\\(Ax_1=\\begin{bmatrix}-3+2+1\\\\0\\\\-1+1\\end{bmatrix}=\\begin{bmatrix}0\\\\0\\\\0\\end{bmatrix}=0\\cdot x_1\\) يبقى \\(\\lambda=0\\). (لاحظ إن \\(\\lambda=0\\) ممكن تبقى eigenvalue، المهم إن \\(x_1\\neq0\\)).<br><small style=\"opacity:.7\">المصدر: Sec 7.1 · Example 2</small>"}, {"q": "The eigenvalues of the matrix \\(A=\\)\\(\\begin{bmatrix}2&0&0\\\\-1&1&0\\\\5&3&-3\\end{bmatrix}\\) are", "o": ["\\(\\lambda_1=2,\\ \\lambda_2=1,\\ \\lambda_3=3\\)", "\\(\\lambda_1=2,\\ \\lambda_2=-1,\\ \\lambda_3=5\\)", "\\(\\lambda_1=2,\\ \\lambda_2=1,\\ \\lambda_3=-3\\)", "\\(\\lambda_1=0,\\ \\lambda_2=0,\\ \\lambda_3=0\\)"], "a": 2, "e": "مصفوفة <b>مثلثية سفلية</b>: الـ eigenvalues هي عناصر القطر الرئيسي \\(2,\\ 1,\\ -3\\) (Theorem 7.3).<br><small style=\"opacity:.7\">المصدر: Sec 7.1 · Example 7(a)</small>"}, {"q": "Use Cramer's rule to solve the system<br>\\(4x-y-z=1,\\quad 2x+2y+3z=10,\\quad 5x-2y-2z=-1\\)", "o": [], "a": -1, "e": "<b>1) نحسب \\(|A|\\):</b> \\(|A|=\\begin{vmatrix}4&-1&-1\\\\2&2&3\\\\5&-2&-2\\end{vmatrix}=4(-4+6)+1(-4-15)-1(-4-10)=8-19+14=3\\)<br><b>2) نبدّل كل عمود بعمود الـ constants:</b><br>\\(|A_1|=\\begin{vmatrix}1&-1&-1\\\\10&2&3\\\\-1&-2&-2\\end{vmatrix}=3\\)، \\(|A_2|=\\begin{vmatrix}4&1&-1\\\\2&10&3\\\\5&-1&-2\\end{vmatrix}=3\\)، \\(|A_3|=\\begin{vmatrix}4&-1&1\\\\2&2&10\\\\5&-2&-1\\end{vmatrix}=6\\)<br><b>3)</b> \\(x=\\tfrac{3}{3}=1,\\quad y=\\tfrac{3}{3}=1,\\quad z=\\tfrac{6}{3}=2\\).<br><b>تحقق:</b> \\(4-1-2=1,\\\\ 2+2+6=10,\\\\ 5-2-4=-1\\) ✓", "w": "essay", "ch": "Question 1 · 5 Marks (Cramer)"}, {"q": "If \\(A=\\begin{bmatrix}-2&-5&8&0&-17\\\\1&3&-5&1&5\\\\3&11&-19&7&1\\\\1&7&-13&5&-3\\end{bmatrix}\\) and \\(B=\\begin{bmatrix}1&0&1&0&1\\\\0&1&-2&0&3\\\\0&0&0&1&-5\\\\0&0&0&0&0\\end{bmatrix}\\) are row-equivalent, find (a) the rank and (b) the nullity of \\(A\\), (c) a basis for the row space of \\(A\\), (d) a basis for the column space of \\(A\\), (e) a basis for the nullspace of \\(A\\).", "o": [], "a": -1, "e": "<b>(a) Rank:</b> عدد الصفوف غير الصفرية في \\(B\\) = <b>3</b>.<br><b>(b) Nullity:</b> \\(n-\\text{rank}=5-3=\\) <b>2</b>.<br><b>(c) Row space:</b> الصفوف غير الصفرية في \\(B\\): \\(\\{(1,0,1,0,1),\\ (0,1,-2,0,3),\\ (0,0,0,1,-5)\\}\\)<br><b>(d) Column space:</b> الـ pivots في \\(B\\) في الأعمدة 1 و2 و4، فناخد الأعمدة دي من \\(A\\) نفسها: \\(\\{(-2,1,3,1),\\ (-5,3,11,7),\\ (0,1,7,5)\\}\\)<br><b>(e) Nullspace:</b> من \\(Bx=0\\): \\(x_1=-x_3-x_5,\\ x_2=2x_3-3x_5,\\ x_4=5x_5\\) بـ \\(x_3=s,\\ x_5=t\\) حرّين: \\(x=s(-1,2,1,0,0)+t(-1,-3,0,5,1)\\)، يبقى الـ basis \\(\\{(-1,2,1,0,0),\\ (-1,-3,0,5,1)\\}\\). (عددهم 2 = nullity ✓)", "w": "essay", "ch": "Question 2 · 5 Marks (Sec 4.6)"}, {"q": "Consider the linear transformation \\(T:\\mathbb R^3\\to\\mathbb R^2\\) defined by \\(T(x,y,z)=(x+2y-z,\\ 2x+4y-2z)\\). (a) Find the standard matrix representation of \\(T\\). (b) Find the basis of \\(\\ker(T)\\). (c) Find the \\(\\operatorname{range}(T)\\). (d) Verify the Rank–Nullity Theorem.", "o": [], "a": -1, "e": "<b>(a)</b> \\(A=\\begin{bmatrix}1&2&-1\\\\2&4&-2\\end{bmatrix}\\)<br><b>(b)</b> \\(R_2-2R_1\\) بيدّي صف صفري: \\(x+2y-z=0\\Rightarrow x=-2y+z\\). بـ \\(y=s,\\ z=t\\): \\((x,y,z)=s(-2,1,0)+t(1,0,1)\\)، الـ basis \\(\\{(-2,1,0),\\ (1,0,1)\\}\\)<br><b>(c)</b> أعمدة \\(A\\) كلها مضاعفات \\((1,2)\\): \\(\\operatorname{range}(T)=\\operatorname{span}\\{(1,2)\\}=\\{(a,2a)\\}\\)، \\(\\text{rank}=1\\).<br><b>(d)</b> \\(\\text{rank}+\\text{nullity}=1+2=3=\\dim\\mathbb R^3\\) ✓", "w": "essay", "ch": "Question 3 · 5 Marks (Sec 6.2)"}, {"q": "Find the eigenvalues and corresponding eigenvectors of the matrix \\(A=\\)\\(\\begin{bmatrix}2&-12\\\\1&-5\\end{bmatrix}\\).", "o": [], "a": -1, "e": "<b>(0.5)</b> \\(|\\lambda I-A|=0\\Rightarrow\\begin{vmatrix}\\lambda-2&12\\\\-1&\\lambda+5\\end{vmatrix}=0\\)<br><b>(0.5)</b> \\((\\lambda-2)(\\lambda+5)+12=0\\Rightarrow\\lambda^2+3\\lambda+2=0\\)<br><b>(0.5)</b> \\((\\lambda+1)(\\lambda+2)=0\\Rightarrow\\lambda_1=-1,\\ \\lambda_2=-2\\)<br><b>(1)</b> عند \\(\\lambda_1=-1\\): \\((-I-A)x=0\\Rightarrow\\begin{bmatrix}-3&12\\\\-1&4\\end{bmatrix}x=0\\Rightarrow x_1=4x_2\\). الـ eigenvectors: \\(x=t(4,1),\\ t\\neq0\\).<br><b>(1)</b> عند \\(\\lambda_2=-2\\): \\((-2I-A)x=0\\Rightarrow\\begin{bmatrix}-4&12\\\\-1&3\\end{bmatrix}x=0\\Rightarrow x_1=3x_2\\). الـ eigenvectors: \\(x=t(3,1),\\ t\\neq0\\).<br><b>(0.5)</b> تحقق: \\(A(4,1)^T=(-4,-1)^T=-1\\,(4,1)^T\\) ✓ و\\(A(3,1)^T=(-6,-2)^T=-2\\,(3,1)^T\\) ✓<br><small style=\"opacity:.7\">المصدر: Sec 7.1 · Example 4</small>", "w": "essay", "ch": "Question 4 · 5 Marks (Sec 7.1)"}];
+const NESS = Q.filter(x=>x.w==='essay').length, NMC = Q.length-NESS;
+
+const L = ['A','B','C','D'];
+const app = document.getElementById('app');
+const countEl = document.getElementById('count');
+let cur = 0, score = 0, answers = [];
+
+function fit(){
+  const o=document.querySelector('.opts');
+  if(!o||o.classList.contains('one')) return;
+  if([...o.querySelectorAll('.t')].some(el=>el.scrollWidth>el.clientWidth+1)) o.classList.add('one');
+}
+function typeset(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});
+    fit();
+  } else { setTimeout(typeset,150); }
+}
+
+function cover(){
+  countEl.textContent='Quiz';
+  app.innerHTML=`<div class="card cover">
+    <div class="bigno" aria-hidden="true">${Q.length}</div>
+    <h1>${LESSON} — Quiz</h1>
+    <p>${SUB}<br><small>${NMC} سؤال (اختيار من متعدد / صح وخطأ) + ${NESS} أسئلة مقالية (بتحلها على ورقة وتقيّم نفسك)</small></p>
+    <button class="btn" id="start">ابدأ الكويز</button>
+  </div>`;
+  document.getElementById('start').onclick=()=>{cur=0;score=0;answers=[];show();window.scrollTo({top:0});};
+  typeset();
+}
+
+function segs(){
+  return `<div class="segs" aria-hidden="true">${Q.map((_,i)=>`<div class="seg ${i<answers.length?(answers[i].ok?'ok':'bad'):(i===cur?'cur':'')}"></div>`).join('')}</div>`;
+}
+
+function goNext(){cur++;cur<Q.length?show():finish();window.scrollTo({top:0});}
+
+function show(){
+  const item=Q[cur];
+  countEl.textContent=(cur+1)+' / '+Q.length;
+  if(item.w==='essay'){ return showEssay(item); }
+  const plain=item.o.map(t=>t.replace(/\\[a-z]+|[\\(){}]/g,'')).reduce((m,t)=>Math.max(m,t.length),0);
+  app.innerHTML=`${segs()}
+    <div class="card">
+      <div class="qrow"><span class="pill">Q${cur+1}</span><div class="stem">${item.q}</div></div>
+      <div class="opts ${plain>24?'one':''}">${item.o.map((t,i)=>`<button class="opt" data-i="${i}"><span class="l">${L[i]}</span><span class="t">${t}</span></button>`).join('')}</div>
+      <div class="exp" id="exp" role="status"></div>
+      <button class="btn next" id="next">${cur===Q.length-1?'شوف النتيجة':'السؤال التالي'}</button>
+    </div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+  document.getElementById('next').onclick=goNext;
+  typeset();
+}
+
+function showEssay(item){
+  app.innerHTML=`${segs()}
+    <div class="card">
+      <div class="qrow"><span class="pill">Q${cur+1}</span><div class="stem">${item.q}</div></div>
+      <div class="tag">سؤال مقالي · ${item.ch} — حلّه على ورقة الأول وقارن بالدرجات</div>
+      <button class="btn alt reveal" id="reveal">اظهر الحل النموذجي</button>
+      <div class="exp sol" id="sol"></div>
+      <div class="self" id="self"><div class="q">حلّك كان صح؟</div>
+        <div class="row"><button class="y" id="yes">✓ حليته صح</button><button class="n" id="no">✗ محتاج أراجعه</button></div></div>
+      <button class="btn next" id="next">${cur===Q.length-1?'شوف النتيجة':'السؤال التالي'}</button>
+    </div>`;
+  document.getElementById('reveal').onclick=()=>{
+    document.getElementById('sol').innerHTML='<span class="t">الحل النموذجي</span>'+item.e;
+    document.getElementById('sol').classList.add('show');
+    document.getElementById('reveal').style.display='none';
+    document.getElementById('self').classList.add('show');
+    typeset();
+  };
+  const done=ok=>{
+    if(ok) score++;
+    answers.push({i:-1,ok});
+    document.querySelectorAll('.seg')[cur].className='seg '+(ok?'ok':'bad');
+    document.getElementById('self').classList.remove('show');
+    document.getElementById('next').classList.add('show');
+    document.getElementById('next').scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  document.getElementById('yes').onclick=()=>done(true);
+  document.getElementById('no').onclick=()=>done(false);
+  document.getElementById('next').onclick=goNext;
+  typeset();
+}
+
+function pick(i){
+  const item=Q[cur], ok=i===item.a;
+  if(ok) score++;
+  answers.push({i,ok});
+  app.querySelectorAll('.opt').forEach((b,k)=>{
+    b.disabled=true;
+    if(k===item.a) b.classList.add('ok');
+    else if(k===i) b.classList.add('bad');
+    else b.classList.add('dim');
+  });
+  document.querySelectorAll('.seg')[cur].className='seg '+(ok?'ok':'bad');
+  const e=document.getElementById('exp');
+  e.className='exp show '+(ok?'ok':'bad');
+  e.innerHTML=`<span class="t">${ok?'إجابة صحيحة':'إجابة خاطئة، الصحيحة هي '+L[item.a]}</span>${item.e}`;
+  document.getElementById('next').classList.add('show');
+  typeset();
+  document.getElementById('next').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function finish(){
+  countEl.textContent='Quiz';
+  const pct=score/Q.length, R=62, C=2*Math.PI*R;
+  const col=pct>=.7?'var(--ok)':pct>=.5?'var(--orange)':'var(--bad)';
+  const msg=pct===1?'ممتاز، كل الإجابات صح':pct>=.7?'جيد جدًا، راجع الغلط':pct>=.5?'مستوى متوسط، راجع الدرس وجرّب تاني':'راجع الدرس وأعد الكويز';
+  app.innerHTML=`${segs()}
+    <div class="card result">
+      <div class="ring"><svg width="150" height="150" viewBox="0 0 150 150">
+        <circle cx="75" cy="75" r="${R}" fill="none" stroke="#DCE4F3" stroke-width="12"/>
+        <circle cx="75" cy="75" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg>
+        <div class="n">${score}<small>من ${Q.length}</small></div></div>
+      <div class="msg">${msg}</div>
+      <button class="btn" id="again">أعد الكويز</button>
+      <div class="rv"><h2>مراجعة الأسئلة</h2>
+        ${Q.map((it,k)=>`<details class="${answers[k].ok?'ok':'bad'}"${answers[k].ok?'':' open'}>
+          <summary><span class="s">${answers[k].ok?'✓':'✗'}</span><span class="qq">Q${k+1}. ${it.q}</span></summary>
+          <div class="dbody">${it.w==='essay'?'':`<div class="ans">${L[it.a]}) ${it.o[it.a]}</div>`}${it.e}</div></details>`).join('')}
+      </div>
+    </div>`;
+  document.getElementById('again').onclick=()=>{cur=0;score=0;answers=[];show();window.scrollTo({top:0});};
+  typeset();
+}
+
+window.addEventListener('load',cover);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit);}
+window.addEventListener('resize',fit);
+</script>
+</body>
+</html>
